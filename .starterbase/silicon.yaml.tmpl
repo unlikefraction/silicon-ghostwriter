@@ -1,0 +1,140 @@
+{#- A plain string, unless it could be read as Bash (starts with !) or CEL (has braces):
+    then it's wrapped as a CEL string literal, so answers and credentials stay data. -#}
+{%- macro value(v) -%}
+{%- if v is startingwith("!") or "{" in v or "}" in v -%}
+{{ ("{" ~ (v | tojson) ~ "}") | tojson }}
+{%- else -%}
+{{ v | tojson }}
+{%- endif -%}
+{%- endmacro -%}
+silicon:
+  id: {{ value(var.silicon_id) }}
+  token: {{ value(var.silicon_token) }}
+  timezone: {{ value(var.timezone) }}
+  SILICON_HOME: ! pwd
+
+  inference_providers:
+    - all-available-providers
+
+  # A Python environment for tools/ (Scribe, cleaning, counters), made once on connect.
+  setup:
+    - ! sh tools/setup.sh
+
+isi:
+  runner:
+    model: "design"
+    primary_send_mode: global
+    session_type: persistent
+    apps:
+      - dm
+      - briefcase
+      - browser
+      - ring
+      - write
+    dna:
+      assemble:
+        - prompts/runner.md
+        - prompts/cleaning.md
+      next_refresh: 30min
+    heartbeat:
+      next: 3h
+      message: Pick up any unfinished run from its state.md. If a carbon hasn't answered a question, ask once more. Otherwise stay quiet.
+    new_session_suggestion:
+      cooldown_minutes: 180
+      min_new_messages: 50
+      suggestion_message: "Considering a fresh session? memories/ and workspace/runs/ hold everything: first write anything you need to remember into each character's runner.md and make sure every unfinished run's state.md is up to date. Then run `si session new --archive-current-session --id UNIQUE_ARCHIVE_ID --title '...' --description '...'`."
+
+  idea_field:
+    model: "design"
+    primary_send_mode: session
+    session_type: ephemeral
+    dna:
+      assemble:
+        - prompts/shared.md
+        - prompts/idea-field.md
+      next_refresh: 30min
+
+  structure:
+    model: "design"
+    primary_send_mode: session
+    session_type: ephemeral
+    dna:
+      assemble:
+        - prompts/shared.md
+        - prompts/structure.md
+      next_refresh: 30min
+
+  literary:
+    model: "design"
+    primary_send_mode: session
+    session_type: ephemeral
+    dna:
+      assemble:
+        - prompts/shared.md
+        - prompts/literary.md
+      next_refresh: 30min
+
+  lexicon:
+    model: "design"
+    primary_send_mode: session
+    session_type: ephemeral
+    dna:
+      assemble:
+        - prompts/shared.md
+        - prompts/lexicon.md
+      next_refresh: 30min
+
+  grammar:
+    model: "design"
+    primary_send_mode: session
+    session_type: ephemeral
+    dna:
+      assemble:
+        - prompts/shared.md
+        - prompts/grammar.md
+      next_refresh: 30min
+
+  ai_isms:
+    model: "design"
+    primary_send_mode: session
+    session_type: ephemeral
+    dna:
+      assemble:
+        - prompts/shared.md
+        - prompts/ai-isms.md
+      next_refresh: 30min
+
+  evaluator:
+    model: "design"
+    primary_send_mode: session
+    session_type: ephemeral
+    dna:
+      assemble:
+        - prompts/evaluator.md
+      next_refresh: 30min
+
+access:
+  runner: [idea_field, structure, literary, lexicon, grammar, ai_isms, evaluator]
+  idea_field: [runner]
+  structure: [runner]
+  literary: [runner]
+  lexicon: [runner]
+  grammar: [runner]
+  ai_isms: [runner]
+  evaluator: [runner]
+
+flow:
+  - for:
+      list: '{request.tings}'
+      var: ting
+      then:
+        # DM send confirmations are ignored. Every other ting goes to runner with its data and metadata.
+        - if:
+            condition: "{!(var.ting.type in ['message_sent', 'dm.msg.sent', 'tos>dm.msg.sent'])}"
+            then:
+              - send:
+                  isi: runner
+                  message: '{make_readable(var.ting)}'
+      catch:
+        - log:
+            message: 'Ghostwriter: request has no tings list; runner received nothing. {self.error}'
