@@ -1,0 +1,25 @@
+research/.venv/
+research/.vision-venv/
+research/models/
+**/__pycache__/
+*.pyc
+.DS_Store
+research/evaluation/ghostwriter-ratings-*.json
+research/data/feedback/
+
+# Secrets
+.env
+
+# Dependencies
+.venv/
+
+# Personal writing, voice notes and what was learnt from them
+poc/people/
+poc/voice-notes/
+
+# Backup of a running instance: holds its credentials and sessions
+*.zip
+
+# Sign-in state of the running instance (ghostwriter/.gitignore covers the rest).
+# ghostwriter/silicon.yaml is tracked: keep its token empty in commits.
+ghostwriter/.present/

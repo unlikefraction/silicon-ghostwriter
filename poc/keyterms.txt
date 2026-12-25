@@ -1,0 +1,18 @@
+# Terms Scribe should hear correctly, one per line (adds a 20% surcharge; skip with --no-keyterms)
+silicon-omni
+silicon ghostwriter
+ghostwriter
+ghostwrite
+Team of Silicons
+unlikefraction
+DaVinci Resolve
+Claude
+Codex
+Antigravity
+Gemini
+45D
+Silicon Friendly
+Product Hunt
+Time to Smile
+edtech
+LinkedIn
