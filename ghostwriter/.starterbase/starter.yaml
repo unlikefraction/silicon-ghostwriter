@@ -1,0 +1,106 @@
+# Starter recipe schema 1. Validate without execution: starter seed --check.
+schema: 1
+name: Ghostwriter
+description: Learns how one person writes, then writes new pieces from their voice notes that read as theirs. Six nodes edit the piece in addition and subtraction passes; a fresh evaluator scores each round.
+
+variables:
+  silicon_id:
+    type: string
+    prompt: What is this silicon's ID (si:handle)?
+    default: ''
+  silicon_token:
+    type: secret
+    prompt: What is this silicon's token?
+    default: ''
+  timezone:
+    type: string
+    prompt: What timezone should this silicon use (IANA name)?
+    default: UTC
+  elevenlabs_api_key:
+    type: secret
+    prompt: What is your ElevenLabs API key (for transcribing voice notes)?
+    default: ''
+
+files:
+- from: gitignore
+  to: .gitignore
+- from: README.md
+  to: README.md
+- from: silicon.yaml.tmpl
+  to: silicon.yaml
+- from: .env.tmpl
+  to: .env
+- from: memories/.siliconkeep
+  to: memories/.siliconkeep
+- from: workspace/.siliconkeep
+  to: workspace/.siliconkeep
+- from: memories/default/ai-isms.md
+  to: memories/default/ai-isms.md
+- from: memories/default/grammar.md
+  to: memories/default/grammar.md
+- from: memories/default/idea-field.md
+  to: memories/default/idea-field.md
+- from: memories/default/learnings/ai-isms-catalog.md
+  to: memories/default/learnings/ai-isms-catalog.md
+- from: memories/default/learnings/grammar-catalog.md
+  to: memories/default/learnings/grammar-catalog.md
+- from: memories/default/learnings/idea-field-catalog.md
+  to: memories/default/learnings/idea-field-catalog.md
+- from: memories/default/learnings/literary-catalog.md
+  to: memories/default/learnings/literary-catalog.md
+- from: memories/default/learnings/structure-catalog.md
+  to: memories/default/learnings/structure-catalog.md
+- from: memories/default/lexicon.md
+  to: memories/default/lexicon.md
+- from: memories/default/literary.md
+  to: memories/default/literary.md
+- from: memories/default/person.md
+  to: memories/default/person.md
+- from: memories/default/runner.md
+  to: memories/default/runner.md
+- from: memories/default/structure.md
+  to: memories/default/structure.md
+- from: memories/default/training/sources.json
+  to: memories/default/training/sources.json
+- from: prompts/ai-isms.md
+  to: prompts/ai-isms.md
+- from: prompts/cleaning.md
+  to: prompts/cleaning.md
+- from: prompts/evaluator.md
+  to: prompts/evaluator.md
+- from: prompts/grammar.md
+  to: prompts/grammar.md
+- from: prompts/idea-field.md
+  to: prompts/idea-field.md
+- from: prompts/lexicon.md
+  to: prompts/lexicon.md
+- from: prompts/literary.md
+  to: prompts/literary.md
+- from: prompts/runner.md
+  to: prompts/runner.md
+- from: prompts/shared.md
+  to: prompts/shared.md
+- from: prompts/structure.md
+  to: prompts/structure.md
+- from: tools/check.py
+  to: tools/check.py
+- from: tools/clean.py
+  to: tools/clean.py
+- from: tools/grammar-labels.md
+  to: tools/grammar-labels.md
+- from: tools/grammar.py
+  to: tools/grammar.py
+- from: tools/lexicon.py
+  to: tools/lexicon.py
+- from: tools/new_character.py
+  to: tools/new_character.py
+- from: tools/requirements.txt
+  to: tools/requirements.txt
+- from: tools/setup.sh
+  to: tools/setup.sh
+- from: tools/sources.py
+  to: tools/sources.py
+- from: tools/textkit.py
+  to: tools/textkit.py
+- from: tools/transcribe.py
+  to: tools/transcribe.py

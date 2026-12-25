@@ -1,0 +1,27 @@
+.starter/
+*.tmp
+.starterbase/.state/
+.state/
+/.state/
+.silicon*/
+.ting/
+.accounts/
+.apps/
+.fromstarter/
+__pycache__/
+.venv/
+.env
+
+# Never publish a running instance's private files or application sessions.
+# memories/ holds one folder per character: each person's training data and everything learnt
+# about them. workspace/ holds every run.
+memories/*
+!memories/.siliconkeep
+workspace/*
+!workspace/.siliconkeep
+.dm/
+.briefcase/
+.browser/
+.ring/
+.write/
+/.state/
