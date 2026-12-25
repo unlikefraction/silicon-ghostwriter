@@ -1,7 +1,7 @@
 silicon:
-  id: ""
+  id: "si:ghost"
   token: ""
-  timezone: "UTC"
+  timezone: "Asia/Kolkata"
   SILICON_HOME: ! pwd
 
   inference_providers:
@@ -13,19 +13,20 @@ silicon:
 
 isi:
   runner:
-    model: "design"
+    model: design
     primary_send_mode: global
     session_type: persistent
     apps:
-      - dm
-      - briefcase
-      - browser
-      - ring
-      - write
+    - dm
+    - briefcase
+    - browser
+    - ring
+    - write
+    - present
     dna:
       assemble:
-        - prompts/runner.md
-        - prompts/cleaning.md
+      - prompts/runner.md
+      - prompts/cleaning.md
       next_refresh: 30min
     heartbeat:
       next: 3h
@@ -33,75 +34,68 @@ isi:
     new_session_suggestion:
       cooldown_minutes: 180
       min_new_messages: 50
-      suggestion_message: "Considering a fresh session? memories/ and workspace/runs/ hold everything: first write anything you need to remember into each character's runner.md and make sure every unfinished run's state.md is up to date. Then run `si session new --archive-current-session --id UNIQUE_ARCHIVE_ID --title '...' --description '...'`."
-
+      suggestion_message: 'Considering a fresh session? memories/ and workspace/runs/ hold everything: first write anything you need to remember into each character''s runner.md and make sure every unfinished run''s state.md is up to date. Then run `si session new --archive-current-session --id UNIQUE_ARCHIVE_ID --title ''...'' --description ''...''`.'
   idea_field:
-    model: "design"
+    model: design
     primary_send_mode: session
     session_type: ephemeral
     dna:
       assemble:
-        - prompts/shared.md
-        - prompts/idea-field.md
+      - prompts/shared.md
+      - prompts/idea-field.md
       next_refresh: 30min
-
   structure:
-    model: "design"
+    model: design
     primary_send_mode: session
     session_type: ephemeral
     dna:
       assemble:
-        - prompts/shared.md
-        - prompts/structure.md
+      - prompts/shared.md
+      - prompts/structure.md
       next_refresh: 30min
-
   literary:
-    model: "design"
+    model: design
     primary_send_mode: session
     session_type: ephemeral
     dna:
       assemble:
-        - prompts/shared.md
-        - prompts/literary.md
+      - prompts/shared.md
+      - prompts/literary.md
       next_refresh: 30min
-
   lexicon:
-    model: "design"
+    model: design
     primary_send_mode: session
     session_type: ephemeral
     dna:
       assemble:
-        - prompts/shared.md
-        - prompts/lexicon.md
+      - prompts/shared.md
+      - prompts/lexicon.md
       next_refresh: 30min
-
   grammar:
-    model: "design"
+    model: design
     primary_send_mode: session
     session_type: ephemeral
     dna:
       assemble:
-        - prompts/shared.md
-        - prompts/grammar.md
+      - prompts/shared.md
+      - prompts/grammar.md
       next_refresh: 30min
-
   ai_isms:
-    model: "design"
+    model: design
     primary_send_mode: session
     session_type: ephemeral
     dna:
       assemble:
-        - prompts/shared.md
-        - prompts/ai-isms.md
+      - prompts/shared.md
+      - prompts/ai-isms.md
       next_refresh: 30min
-
   evaluator:
-    model: "design"
+    model: design
     primary_send_mode: session
     session_type: ephemeral
     dna:
       assemble:
-        - prompts/evaluator.md
+      - prompts/evaluator.md
       next_refresh: 30min
 
 access:

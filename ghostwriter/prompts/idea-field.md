@@ -20,6 +20,11 @@ Message: `Mode: learn` and the file to write your memory to.
 3. For each rated subdomain, record stance, certainty, pull, evidence and last updated, as
    the catalog defines them. Add deeper leaves when the person goes into specifics.
 4. Fill in stance toward the reader once for the person.
+5. Write the interview gaps for a conversation: the runner asks them on a call, one at a
+   time. Start from who all their training data shows this person to be. Ask about the
+   most important unrated or thin areas, and about what's next to their subjects: things a
+   person like them has likely thought about but hasn't written down. Open questions, one
+   thing each, easiest first.
 
 Memory format:
 
@@ -48,7 +53,10 @@ Updated <date> · sources: <titles and dates>
 <every subdomain with no evidence yet, comma-separated>
 
 ## Interview gaps
-<up to ten questions that would fill the most important unrated or thin areas>
+<who this person seems to be, from all their training data, in two or three lines>
+
+<up to ten questions for a call, easiest first: the most important unrated or thin areas,
+and what's next to their subjects that a person like them likely has a view on>
 ```
 
 ## Write mode

@@ -109,12 +109,17 @@ the note, sets genre, length and format, picks the evaluator's examples, runs th
 catches a node's bad output, applies the stopping rule and sends back the best round.
 Keeps each run's `state.md`, so it can always pick up where it left off.
 Learns when it should have asked each person first, in their character's `runner.md`.
+Keeps carbons in the loop: replies the moment a message comes in, shares what it finds as it
+goes, and asks before going quiet on anything long. Between pieces it interviews each
+carbon, on a Ring call when it can, and learns from their answers.
 
 ### idea_field
 What the person knows, what they think, how sure they are, how they stand toward a reader.
 The only node that sees the idea voice note, and the only one that decides what the piece
 says. Cuts repetition, adds detail where it's needed, sets certainty. From round 2 it reads
 the evaluator's answer and passes on what later nodes should fix.
+When learning, it also writes who the person seems to be and the questions for their
+interview: the gaps in what it knows, and what's next to their subjects.
 
 ### structure
 How the person shapes a whole piece: length, openings and closings, how often they use
@@ -151,8 +156,10 @@ evaluator -> runner
 - dm: talk with carbons
 - briefcase: voice notes and files they send
 - browser: open links to their writing
-- ring: calls with carbons. A call's transcript can be an idea voice note or training
-  data, the same as a voice note.
+- ring: calls with carbons, and the runner's way to interview them. A call's transcript can
+  be an idea voice note or training data, the same as a voice note. Carbons without Ring
+  can talk from https://ring.teamofsilicons.com in the browser, or install it (Android, Mac,
+  Windows, Linux; TestFlight on iPhone).
 - write: docs. A carbon's docs can be training data, and a finished piece can go back
   as a doc they can comment on.
 
